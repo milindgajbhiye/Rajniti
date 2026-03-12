@@ -406,7 +406,7 @@ function HomeContent() {
                             transition={{ duration: 0.5, delay: 0.1 }}
                             whileHover={{ y: -8, transition: { duration: 0.2 } }}
                             className=' rounded-2xl p-8 border border-black/10'>
-                            <div className='text-4xl mb-4'><img src="./logo/parliament.png" alt="Parliament Logo" className="w-10 h-10" />  </div>
+                            <div className='text-4xl mb-4'><Image src="/logo/parliament.png" alt="Parliament Logo" width={40} height={40} className="w-10 h-10" /></div>
                             <Text
                                 variant='h4'
                                 weight='bold'
@@ -426,7 +426,7 @@ function HomeContent() {
                             transition={{ duration: 0.5, delay: 0.2 }}
                             whileHover={{ y: -8, transition: { duration: 0.2 } }}
                             className=' rounded-2xl p-8 border border-black/10'>
-                            <div className='text-4xl mb-4'><img src="./logo/Assembly.png" alt="State Assembly Logo" className="w-10 h-10" />  </div>
+                            <div className='text-4xl mb-4'><Image src="/logo/Assembly.png" alt="State Assembly Logo" width={40} height={40} className="w-10 h-10" /></div>
                             <Text
                                 variant='h4'
                                 weight='bold'
@@ -446,7 +446,7 @@ function HomeContent() {
                             transition={{ duration: 0.5, delay: 0.3 }}
                             whileHover={{ y: -8, transition: { duration: 0.2 } }}
                             className=' rounded-2xl p-8 border border-black/10'>
-                            <div className='text-4xl mb-4'><img src="./logo/Profile.png" alt="Rich Profile Logo" className="w-9 h-9" />  </div>
+                            <div className='text-4xl mb-4'><Image src="/logo/Profile.png" alt="Rich Profile Logo" width={36} height={36} className="w-9 h-9" /></div>
                             <Text
                                 variant='h4'
                                 weight='bold'
@@ -496,7 +496,7 @@ function HomeContent() {
                             transition={{ duration: 0.5, delay: 0.2 }}
                             whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
                             className='bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20'>
-                            <div className='text-3xl mb-3'><img src="./logo/ContributeData.png" alt="Contribute Logo" className="w-10 h-10" />  </div>
+                            <div className='text-3xl mb-3'><Image src="/logo/ContributeData.png" alt="Contribute Data Logo" width={40} height={40} className="w-10 h-10" /></div>
                             <Text
                                 variant='h4'
                                 weight='bold'
@@ -538,7 +538,7 @@ function HomeContent() {
                             transition={{ duration: 0.5, delay: 0.3 }}
                             whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
                             className='bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20'>
-                            <div className='text-3xl mb-3'><img src="./logo/Contribute.png" alt="Contribute Logo" className="w-10 h-10" />  </div>
+                            <div className='text-3xl mb-3'><Image src="/logo/Contribute.png" alt="Contribute Code Logo" width={40} height={40} className="w-10 h-10" /></div>
                             <Text
                                 variant='h4'
                                 weight='bold'

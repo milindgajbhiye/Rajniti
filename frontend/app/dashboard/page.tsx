@@ -2,6 +2,7 @@
 
 import { Suspense, useState, useMemo, useEffect } from "react"
 import { motion } from "framer-motion"
+import Image from "next/image"
 import { Footer, Navbar } from "@/components/layout"
 import Button from "@/components/ui/Button"
 import Text from "@/components/ui/Text"
@@ -55,11 +56,6 @@ const { all, loading, error, states, parties, stats, filter } =
     const startIndex = (currentPage - 1) * itemsPerPage
     const endIndex = startIndex + itemsPerPage
     const paginatedPoliticians = displayPoliticians.slice(startIndex, endIndex)
-
-    // Reset to page 1 when filters change
-    useEffect(() => {
-        setCurrentPage(1)
-    }, [searchQuery, stateFilter, partyFilter, activeTab, itemsPerPage])
 
     // Scroll to top when page changes
     useEffect(() => {
@@ -227,6 +223,7 @@ const { all, loading, error, states, parties, stats, filter } =
                                 setSearchQuery("")
                                 setStateFilter("")
                                 setPartyFilter("")
+                                setCurrentPage(1)
                                 trackEvent('filter_apply', { filter_type: 'tab', filter_value: tab })
                             }}
                             className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
@@ -253,16 +250,21 @@ const { all, loading, error, states, parties, stats, filter } =
                         {/* Search input */}
                         <div className='flex-1 relative'>
                             <span className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-400'>
-                                <img
+                                <Image
                                     src='/logo/search.png'
                                     alt='Search'
+                                    width={20}
+                                    height={20}
                                     className='w-5 h-5'
                                 />
                             </span>
                             <input
                                 type='text'
                                 value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
+                                onChange={(e) => {
+                                    setSearchQuery(e.target.value)
+                                    setCurrentPage(1)
+                                }}
                                 placeholder='Search by name, constituency, state or party...'
                                 className='w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent'
                             />
@@ -273,6 +275,7 @@ const { all, loading, error, states, parties, stats, filter } =
                             value={stateFilter}
                             onChange={(e) => {
                                 setStateFilter(e.target.value)
+                                setCurrentPage(1)
                                 if (e.target.value) trackEvent('filter_apply', { filter_type: 'state', filter_value: e.target.value })
                             }}
                             className='px-4 py-3 border border-gray-300 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500 min-w-[180px]'>
@@ -289,6 +292,7 @@ const { all, loading, error, states, parties, stats, filter } =
                             value={partyFilter}
                             onChange={(e) => {
                                 setPartyFilter(e.target.value)
+                                setCurrentPage(1)
                                 if (e.target.value) trackEvent('filter_apply', { filter_type: 'party', filter_value: e.target.value })
                             }}
                             className='px-4 py-3 border border-gray-300 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500 min-w-[180px]'>
@@ -328,6 +332,7 @@ const { all, loading, error, states, parties, stats, filter } =
                                     setSearchQuery("")
                                     setStateFilter("")
                                     setPartyFilter("")
+                                    setCurrentPage(1)
                                     trackEvent('filter_clear', {})
                                 }}
                                 className='ml-2 text-xs text-orange-600 hover:underline'>
@@ -378,6 +383,7 @@ const { all, loading, error, states, parties, stats, filter } =
                                     onChange={(e) => {
                                         const val = Number(e.target.value)
                                         setItemsPerPage(val)
+                                        setCurrentPage(1)
                                         trackEvent('filter_apply', { filter_type: 'items_per_page', filter_value: String(val) })
                                     }}
                                     className='px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent bg-white'>
