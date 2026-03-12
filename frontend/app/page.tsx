@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense } from "react"
+import { Suspense, useEffect } from "react"
 import PreambleSection from "@/components/PreambleSection"
 import { Navbar, Footer } from "@/components/layout"
 import Text from "@/components/ui/Text"
@@ -8,7 +8,6 @@ import Link from "@/components/ui/Link"
 import Button from "@/components/ui/Button"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { useEffect, useState } from "react"
 import { useAnalytics } from "@/hooks/useAnalytics"
 import contributors from "@/data/contributors.json"
 
@@ -58,7 +57,6 @@ export default function Home() {
 }
 
 function HomeContent() {
-    const [isReady, setIsReady] = useState(false)
     const { trackEvent } = useAnalytics()
 
     useEffect(() => {
@@ -71,13 +69,7 @@ function HomeContent() {
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual'
         }
-        
-        setIsReady(true)
     }, [])
-
-    if (!isReady) {
-        return null
-    }
 
     return (
         <div className='min-h-screen bg-linear-to-b from-orange-50 via-white to-green-70'>

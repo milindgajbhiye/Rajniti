@@ -57,7 +57,7 @@ const { all, loading, error, states, parties, stats, filter } =
     const paginatedPoliticians = displayPoliticians.slice(startIndex, endIndex)
 
     // Reset to page 1 when filters change
-    useMemo(() => {
+    useEffect(() => {
         setCurrentPage(1)
     }, [searchQuery, stateFilter, partyFilter, activeTab, itemsPerPage])
 
