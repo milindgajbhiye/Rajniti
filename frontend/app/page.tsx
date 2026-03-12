@@ -78,7 +78,7 @@ function HomeContent() {
             {/* Hero Section */}
             <section className='relative overflow-hidden py-20 sm:py-28 lg:py-32 z-2'>
                 <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
-                    <div className='grid items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(380px,0.95fr)]'>
+                    <div className='relative z-10 grid items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(380px,0.95fr)]'>
                         <div>
                             <motion.div
                                 initial={{ opacity: 0, y: -20 }}
@@ -194,7 +194,7 @@ function HomeContent() {
                             initial={{ opacity: 0, x: 24 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.7, delay: 0.2 }}
-                            className='relative'>
+                            className='relative z-20'>
                             <div className='absolute -right-12 top-10 hidden h-28 w-28 rounded-full bg-orange-300/40 blur-3xl lg:block' />
                             <div className='absolute -left-8 bottom-10 hidden h-28 w-28 rounded-full bg-emerald-300/40 blur-3xl lg:block' />
                             <div className='relative overflow-hidden rounded-[32px] border border-slate-200/70 bg-white/85 p-6 shadow-[0_30px_80px_rgba(15,31,61,0.16)] backdrop-blur'>
@@ -282,7 +282,7 @@ function HomeContent() {
 
                     {/* Ashoka Chakra - Below content on mobile, right side on desktop */}
                     <motion.svg
-                        className="pointer-events-none mx-auto mt-12 lg:absolute lg:right-[-80px] lg:top-[50%] lg:-translate-y-1/2 lg:mt-0 w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[520px] lg:h-[520px] xl:w-[640px] xl:h-[640px] text-blue-800"
+                        className="pointer-events-none mx-auto mt-12 opacity-35 lg:absolute lg:right-[-220px] lg:top-[50%] lg:z-0 lg:-translate-y-1/2 lg:mt-0 xl:right-[-260px] w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[520px] lg:h-[520px] xl:w-[640px] xl:h-[640px] text-blue-800"
                         viewBox="0 0 24 24"
                         fill="none"
                         animate={{ rotate: 360 }}
